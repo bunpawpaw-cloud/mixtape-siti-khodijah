@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mixtape untuk Siti Khodijah</title>
+  <meta name="description" content="Kartu ucapan tahun baru berbentuk kaset mixtape untuk Siti Khodijah.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      box-sizing: border-box;
+      --sky: #93c6e8;
+      --ink: #2b2440;
+      --paper: #fffaf0;
+      --text: #3d2f4f;
+      --tape: #c9b6e8;
+      --pink: #f29bbd;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255,255,255,.22) 0 3px, transparent 4px),
+        radial-gradient(circle at 82% 18%, rgba(255,255,255,.18) 0 2px, transparent 3px),
+        var(--sky);
+      background-size: 56px 56px, 74px 74px, auto;
+      color: var(--ink);
+      font-family: Gaegu, "Comic Sans MS", cursive;
+      font-size: 21px;
+      text-align: center;
+    }
+
+    main {
+      width: min(420px, 100%);
+      min-height: 100vh;
+      margin: auto;
+      padding: max(32px, env(safe-area-inset-top)) 18px max(32px, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+    }
+
+    section { width: 100%; }
+
+    h1 {
+      font-size: clamp(42px, 12vw, 56px);
+      line-height: 1;
+      margin: 8px 0 28px;
+    }
+
+    #cover p {
+      margin: 0 0 4px;
+      font-size: 24px;
+    }
+
+    button {
+      min-width: 172px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--pink);
+      color: var(--text);
+      padding: 11px 28px 9px;
+      font: 700 22px Gaegu, "Comic Sans MS", cursive;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(43,36,64,.18);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(43,36,64,.16); }
+    button:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(43,36,64,.18); }
+    button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+    #open { background: #fff; }
+
+    #gift { display: none; animation: reveal .55s ease-out; }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tape {
+      position: relative;
+      background: var(--tape);
+      border-radius: 18px;
+      padding: 18px 18px 14px;
+      color: var(--text);
+      box-shadow: 0 8px 0 #9d86c4, 0 14px 24px rgba(43,36,64,.12);
+      margin: 0 0 24px;
+    }
+
+    .tape::before,
+    .tape::after {
+      content: "";
+      position: absolute;
+      top: 49%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #77649a;
+      opacity: .6;
+    }
+    .tape::before { left: 8px; }
+    .tape::after { right: 8px; }
+
+    .label {
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 7px 8px 5px;
+      font-weight: 700;
+    }
+
+    .window {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #4b3b63;
+      border-radius: 50px;
+      padding: 10px 14px;
+      margin: 14px 28px 10px;
+    }
+
+    .reel {
+      width: 52px;
+      height: 52px;
+      border: 9px dashed var(--paper);
+      border-radius: 50%;
+      background: #75688c;
+      box-shadow: inset 0 0 0 5px #4b3b63;
+    }
+
+    .on .reel { animation: spin 3s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .side {
+      font-size: 17px;
+      letter-spacing: .4px;
+    }
+
+    .letter {
+      background:
+        repeating-linear-gradient(transparent 0 31px, #e3d5ee 31px 32px),
+        var(--paper);
+      color: var(--text);
+      text-align: left;
+      padding: 28px 22px 24px;
+      border-radius: 8px;
+      line-height: 32px;
+      margin-top: 28px;
+      overflow-wrap: break-word;
+      box-shadow: 0 8px 24px rgba(43,36,64,.10);
+    }
+
+    .letter p { margin: 0; }
+
+    @media (max-width: 360px) {
+      main { padding-inline: 14px; }
+      .window { margin-inline: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #gift { animation: none; }
+      .on .reel { animation: none; }
+      button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="cover" aria-labelledby="cover-title">
+      <p>Ada hadiah kecil untuk</p>
+      <h1 id="cover-title">Siti Khodijah</h1>
+      <button id="open" type="button">Buka hadiah</button>
+    </section>
+
+    <section id="gift" aria-labelledby="gift-title">
+      <h1 id="gift-title">Happy new year</h1>
+      <audio id="song" preload="metadata" loop>
+        <source src="song.mp3" type="audio/mpeg">
+      </audio>
+      <div class="tape" id="tape" aria-label="Kaset mixtape">
+        <div class="label">untuk Siti Khodijah</div>
+        <div class="window" aria-hidden="true">
+          <div class="reel"></div>
+          <div class="reel"></div>
+        </div>
+        <div class="side">side A · 2027</div>
+      </div>
+      <button id="play" type="button" aria-pressed="false">Putar kaset</button>
+      <article class="letter" aria-label="Surat untuk Siti Khodijah">
+        <p>The first thing I want to say is thank you for ever being part of my life. Terima kasih karena sudah ngajarin banyak hal di hidupku, hehehe. Semoga tahun baru ini kamu bahagia, sehat, sukses, dan menjadi tahun yang lebih baik untuk kamu. Aamiin.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const openButton = document.getElementById("open");
+    const playButton = document.getElementById("play");
+    const cover = document.getElementById("cover");
+    const gift = document.getElementById("gift");
+    const tape = document.getElementById("tape");
+    const song = document.getElementById("song");
+
+    openButton.addEventListener("click", () => {
+      cover.style.display = "none";
+      gift.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      playButton.focus({ preventScroll: true });
+    });
+
+    playButton.addEventListener("click", async () => {
+      const isPlaying = tape.classList.toggle("on");
+      playButton.textContent = isPlaying ? "Jeda kaset" : "Putar kaset";
+      playButton.setAttribute("aria-pressed", String(isPlaying));
+
+      if (isPlaying) {
+        try {
+          await song.play();
+        } catch {
+          tape.classList.remove("on");
+          playButton.textContent = "Putar kaset";
+          playButton.setAttribute("aria-pressed", "false");
+        }
+      } else {
+        song.pause();
+      }
+    });
+  </script>
+</body>
+</html>
